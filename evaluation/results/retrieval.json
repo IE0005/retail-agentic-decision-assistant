@@ -1,0 +1,520 @@
+{
+  "summary": {
+    "questions": 30,
+    "hit_rate@5": 1,
+    "MRR": 0.983,
+    "context_precision (RAGAS, ID-based)": 0.492,
+    "context_recall (RAGAS, ID-based)": 1.0
+  },
+  "rows": [
+    {
+      "id": "fm-1",
+      "category": "methodology",
+      "question": "Why was Random Forest chosen over Extra Trees for demand forecasting?",
+      "expected": [
+        "forecasting_methodology.md"
+      ],
+      "retrieved": [
+        "forecasting_methodology.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fm-2",
+      "category": "methodology",
+      "question": "Which regression models were benchmarked for the demand forecast?",
+      "expected": [
+        "forecasting_methodology.md"
+      ],
+      "retrieved": [
+        "forecasting_methodology.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fm-3",
+      "category": "methodology",
+      "question": "Does the forecasting model use lagged sales values as features?",
+      "expected": [
+        "forecasting_methodology.md"
+      ],
+      "retrieved": [
+        "forecasting_methodology.md",
+        "economic_indicators_glossary.md",
+        "store_format_guide.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fm-4",
+      "category": "methodology",
+      "question": "What is WMAE and why are holiday weeks weighted five times as heavily?",
+      "expected": [
+        "holiday_calendar_impact.md",
+        "data_dictionary.md",
+        "forecasting_methodology.md"
+      ],
+      "retrieved": [
+        "holiday_calendar_impact.md",
+        "data_dictionary.md",
+        "forecasting_methodology.md",
+        "anomaly_detection_methods.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.75,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fm-5",
+      "category": "methodology",
+      "question": "Why not just forecast with raw historical averages?",
+      "expected": [
+        "forecasting_methodology.md"
+      ],
+      "retrieved": [
+        "forecasting_methodology.md",
+        "economic_indicators_glossary.md",
+        "store_format_guide.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "pol-1",
+      "category": "policy",
+      "question": "How far ahead must replenishment orders be placed for a holiday week?",
+      "expected": [
+        "inventory_replenishment_policy.md"
+      ],
+      "retrieved": [
+        "inventory_replenishment_policy.md",
+        "holiday_calendar_impact.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "pol-2",
+      "category": "policy",
+      "question": "What triggers a replenishment review for a department?",
+      "expected": [
+        "inventory_replenishment_policy.md"
+      ],
+      "retrieved": [
+        "inventory_replenishment_policy.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "pol-3",
+      "category": "policy",
+      "question": "What is the de-escalation rule after a holiday replenishment?",
+      "expected": [
+        "inventory_replenishment_policy.md"
+      ],
+      "retrieved": [
+        "inventory_replenishment_policy.md",
+        "holiday_calendar_impact.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "pol-4",
+      "category": "policy",
+      "question": "How often should safety stock be reviewed when regional unemployment is rising?",
+      "expected": [
+        "inventory_replenishment_policy.md"
+      ],
+      "retrieved": [
+        "inventory_replenishment_policy.md",
+        "economic_indicators_glossary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "pol-5",
+      "category": "policy",
+      "question": "Should a sales trend driven by one unusually high week be trusted?",
+      "expected": [
+        "inventory_replenishment_policy.md"
+      ],
+      "retrieved": [
+        "inventory_replenishment_policy.md",
+        "holiday_calendar_impact.md",
+        "anomaly_detection_methods.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "an-1",
+      "category": "anomaly",
+      "question": "How does the z-score anomaly detection method work and what threshold is used?",
+      "expected": [
+        "anomaly_detection_methods.md"
+      ],
+      "retrieved": [
+        "anomaly_detection_methods.md",
+        "inventory_replenishment_policy.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "an-2",
+      "category": "anomaly",
+      "question": "Why are holiday weeks excluded from the anomaly baseline?",
+      "expected": [
+        "anomaly_detection_methods.md"
+      ],
+      "retrieved": [
+        "anomaly_detection_methods.md",
+        "holiday_calendar_impact.md",
+        "markdown_events_glossary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "an-3",
+      "category": "anomaly",
+      "question": "When is z-score anomaly detection the wrong tool?",
+      "expected": [
+        "anomaly_detection_methods.md"
+      ],
+      "retrieved": [
+        "anomaly_detection_methods.md",
+        "inventory_replenishment_policy.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "an-4",
+      "category": "anomaly",
+      "question": "What alternatives to z-scores are suggested for more complex data?",
+      "expected": [
+        "anomaly_detection_methods.md"
+      ],
+      "retrieved": [
+        "anomaly_detection_methods.md",
+        "store_format_guide.md",
+        "data_dictionary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "hol-1",
+      "category": "holiday",
+      "question": "Which holiday produces the biggest sales lift?",
+      "expected": [
+        "holiday_calendar_impact.md"
+      ],
+      "retrieved": [
+        "holiday_calendar_impact.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "hol-2",
+      "category": "holiday",
+      "question": "How does the Christmas sales peak differ from Thanksgiving's?",
+      "expected": [
+        "holiday_calendar_impact.md"
+      ],
+      "retrieved": [
+        "holiday_calendar_impact.md",
+        "markdown_events_glossary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "hol-3",
+      "category": "holiday",
+      "question": "Why is Labor Day tracked separately if its lift is small?",
+      "expected": [
+        "holiday_calendar_impact.md"
+      ],
+      "retrieved": [
+        "holiday_calendar_impact.md",
+        "anomaly_detection_methods.md",
+        "markdown_events_glossary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "md-1",
+      "category": "markdown",
+      "question": "When does markdown data start, and how should earlier weeks be treated?",
+      "expected": [
+        "markdown_events_glossary.md",
+        "data_dictionary.md"
+      ],
+      "retrieved": [
+        "markdown_events_glossary.md",
+        "data_dictionary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "md-2",
+      "category": "markdown",
+      "question": "What could an unusually high MarkdownsSum in a non-holiday week indicate?",
+      "expected": [
+        "markdown_events_glossary.md"
+      ],
+      "retrieved": [
+        "markdown_events_glossary.md",
+        "data_dictionary.md",
+        "holiday_calendar_impact.md",
+        "anomaly_detection_methods.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.25,
+      "context_recall": 1.0
+    },
+    {
+      "id": "md-3",
+      "category": "markdown",
+      "question": "Why are the five markdown categories anonymized?",
+      "expected": [
+        "markdown_events_glossary.md"
+      ],
+      "retrieved": [
+        "markdown_events_glossary.md",
+        "data_dictionary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fmt-1",
+      "category": "store_format",
+      "question": "How do Type A, B and C stores differ in size?",
+      "expected": [
+        "store_format_guide.md"
+      ],
+      "retrieved": [
+        "data_dictionary.md",
+        "store_format_guide.md",
+        "markdown_events_glossary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fmt-2",
+      "category": "store_format",
+      "question": "Why do Type C stores show the most volatile week-to-week swings?",
+      "expected": [
+        "store_format_guide.md"
+      ],
+      "retrieved": [
+        "store_format_guide.md",
+        "anomaly_detection_methods.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "eco-1",
+      "category": "economics",
+      "question": "How should rising CPI change how I read a sales increase?",
+      "expected": [
+        "economic_indicators_glossary.md"
+      ],
+      "retrieved": [
+        "economic_indicators_glossary.md",
+        "forecasting_methodology.md",
+        "data_dictionary.md",
+        "inventory_replenishment_policy.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.25,
+      "context_recall": 1.0
+    },
+    {
+      "id": "eco-2",
+      "category": "economics",
+      "question": "How do fuel prices affect shopping behaviour?",
+      "expected": [
+        "economic_indicators_glossary.md"
+      ],
+      "retrieved": [
+        "economic_indicators_glossary.md",
+        "data_dictionary.md",
+        "markdown_events_glossary.md",
+        "forecasting_methodology.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.25,
+      "context_recall": 1.0
+    },
+    {
+      "id": "st-1",
+      "category": "store_profile",
+      "question": "How does Store 20 perform during holiday weeks?",
+      "expected": [
+        "store_profiles/store_20.md"
+      ],
+      "retrieved": [
+        "store_profiles/store_20.md",
+        "holiday_calendar_impact.md",
+        "data_dictionary.md",
+        "markdown_events_glossary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.25,
+      "context_recall": 1.0
+    },
+    {
+      "id": "st-2",
+      "category": "store_profile",
+      "question": "What are Store 20's top departments by average weekly sales?",
+      "expected": [
+        "store_profiles/store_20.md"
+      ],
+      "retrieved": [
+        "store_profiles/store_20.md",
+        "data_dictionary.md",
+        "store_format_guide.md",
+        "forecasting_methodology.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.25,
+      "context_recall": 1.0
+    },
+    {
+      "id": "st-3",
+      "category": "store_profile",
+      "question": "What format and size is Store 22?",
+      "expected": [
+        "store_profiles/store_22.md"
+      ],
+      "retrieved": [
+        "store_profiles/store_22.md",
+        "store_format_guide.md",
+        "data_dictionary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "st-4",
+      "category": "store_profile",
+      "question": "Compare the holiday lift at Store 4 and Store 5.",
+      "expected": [
+        "store_profiles/store_04.md",
+        "store_profiles/store_05.md"
+      ],
+      "retrieved": [
+        "store_profiles/store_04.md",
+        "store_profiles/store_05.md",
+        "holiday_calendar_impact.md",
+        "markdown_events_glossary.md",
+        "data_dictionary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.4,
+      "context_recall": 1.0
+    },
+    {
+      "id": "st-5",
+      "category": "store_profile",
+      "question": "Is Store 33's size consistent with its store type?",
+      "expected": [
+        "store_profiles/store_33.md",
+        "store_format_guide.md"
+      ],
+      "retrieved": [
+        "store_profiles/store_33.md",
+        "store_format_guide.md",
+        "data_dictionary.md",
+        "markdown_events_glossary.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "st-6",
+      "category": "store_profile",
+      "question": "What is Store 10's average total weekly sales?",
+      "expected": [
+        "store_profiles/store_10.md"
+      ],
+      "retrieved": [
+        "store_profiles/store_10.md",
+        "data_dictionary.md",
+        "anomaly_detection_methods.md",
+        "forecasting_methodology.md",
+        "store_format_guide.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_precision": 0.2,
+      "context_recall": 1.0
+    }
+  ]
+}

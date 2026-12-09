@@ -2,6 +2,7 @@
 import pytest
 
 from retail_agent.knowledge_base import ensure_knowledge_base_built
+from retail_agent.retriever import stores_named
 from retail_agent.tools import (
     detect_anomalies,
     forecast_demand,
@@ -25,6 +26,41 @@ def test_store_question_retrieves_that_store_profile_not_a_neighbour():
 def test_policy_question_retrieves_policy_doc():
     sources = [r["source"] for r in search_knowledge_base.invoke({"query": "safety stock replenishment rule"})]
     assert sources[0] == "inventory_replenishment_policy.md"
+
+
+def test_trend_question_is_not_crowded_out_by_store_profiles():
+    # Regression: before V4, this returned five store profiles and no policy doc.
+    sources = [
+        r["source"]
+        for r in search_knowledge_base.invoke(
+            {"query": "Should a sales trend driven by one unusually high week be trusted?"}
+        )
+    ]
+    assert "inventory_replenishment_policy.md" in sources
+    assert not any(s.startswith("store_profiles/") for s in sources)
+
+
+def test_store_question_also_gets_reference_docs():
+    # Regression: before V4, the Store 33 type/size question missed the format guide.
+    sources = [
+        r["source"]
+        for r in search_knowledge_base.invoke({"query": "Is Store 33's size consistent with its store type?"})
+    ]
+    assert "store_profiles/store_33.md" in sources and "store_format_guide.md" in sources
+
+
+@pytest.mark.parametrize(
+    "query,expected",
+    [
+        ("Compare Store 4 and Store 5", [4, 5]),
+        ("Stores 4 and 5 vs 12", [4, 5, 12]),
+        ("store #7 sales", [7]),
+        ("a 15% lift over 4 weeks", []),
+        ("Store 99", []),
+    ],
+)
+def test_store_numbers_parsed_from_question(query, expected):
+    assert stores_named(query) == expected
 
 
 def test_sales_history_and_forecast():

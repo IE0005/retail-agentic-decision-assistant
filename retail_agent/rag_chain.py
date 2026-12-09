@@ -19,6 +19,7 @@ from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnableP
 from .config import get_llm
 from .knowledge_base import get_vector_store
 from .retriever import StoreAwareRetriever
+from .tracing import run_config
 
 SYSTEM_PROMPT = """You are a retail operations knowledge assistant. Answer using ONLY the
 knowledge base excerpts in the user's message, never general knowledge.
@@ -66,6 +67,6 @@ class RagAnswer:
     docs: list = field(default_factory=list)
 
 
-def answer_question(question: str, api_key: str | None = None) -> RagAnswer:
-    result = build_rag_chain(api_key).invoke(question)
+def answer_question(question: str, api_key: str | None = None, source: str = "app") -> RagAnswer:
+    result = build_rag_chain(api_key).invoke(question, config=run_config("rag-answer", source))
     return RagAnswer(answer=result["answer"], docs=result["docs"])

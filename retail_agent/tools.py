@@ -48,8 +48,9 @@ def search_knowledge_base(query: str) -> list[dict]:
     """Search the retail knowledge base: inventory replenishment policy, forecasting
     methodology, anomaly detection methods, holiday and markdown glossaries, store
     format guide, data dictionary, and one data-driven profile per store (1-45).
-    Use this for policy, definitions, methodology, and store background. Cite the
-    returned `source` when you use an excerpt."""
+    Use this for policy, definitions, methodology, and store background. A store's
+    profile is returned only when the query names it, e.g. "Store 20 holiday sales".
+    Cite the returned `source` when you use an excerpt."""
     return [
         {"source": d.metadata["source"], "section": d.metadata["section"], "text": d.page_content}
         for d in _retriever().invoke(query)

@@ -22,7 +22,7 @@ Each stage is a git tag, so you can check out and compare any of them.
 |---|---|---|
 | `v2-langchain-rag` | V2 | The V1 RAG pipeline rebuilt with LangChain components and an LCEL chain |
 | `v3-langgraph-agent` | V3 | LangGraph agent with five tools: RAG, SQL, forecasting, anomaly detection, sales history |
-| *planned* | V4 | Evaluation (RAGAS) and tracing (LangSmith) |
+| `v4-eval-tracing` | V4 | Benchmarks + RAGAS evaluation, a retriever fix the evaluation found, LangSmith tracing |
 | *planned* | V5 | FastAPI + Pydantic API, Docker, Azure deployment |
 
 ## Architecture
@@ -70,6 +70,70 @@ flowchart TD
   result so Claude can correct itself, instead of crashing the run.
 - **SQL safety**: one `SELECT`/`WITH` statement only, a read-only SQLite connection
   (`mode=ro`), a 5-second time limit and a 200-row cap.
+
+### V4: Evaluation and tracing (`evaluation/`, `retail_agent/tracing.py`)
+
+**Benchmarks**
+- `evaluation/rag_questions.json`: 31 questions across policy, methodology, anomaly
+  detection, holidays, markdowns, store formats, economics and store profiles. Each has
+  a reference answer and the documents that contain it. One is deliberately out of scope,
+  and one (Store 33) tests whether the assistant notices a contradiction between a store
+  profile and the format guide.
+- `evaluation/agent_questions.json`: 8 agent tasks with the tools a correct run must use,
+  including a non-existent store the agent must report instead of inventing numbers.
+
+**Three evaluation suites**
+
+```bash
+pip install -r requirements-eval.txt
+python -m evaluation.run_eval retrieval          # free: no API key, no LLM calls
+python -m evaluation.run_eval answers --limit 3  # RAGAS with Claude as judge (paid)
+python -m evaluation.run_eval agent --limit 3    # agent tool selection (paid)
+```
+
+| Suite | Metrics |
+|---|---|
+| `retrieval` | hit rate@5, MRR, RAGAS ID-based context precision and recall (document level) |
+| `answers` | RAGAS faithfulness, answer relevancy, LLM context recall; latency |
+| `agent` | pass rate (required tools used, required facts mentioned), tool calls per task, latency |
+
+**What the evaluation found.** The first retrieval run (V3 retriever) missed the right
+document on 2 of 30 questions. A question about trusting a "sales trend" returned five
+store profiles that mention "trend" and no policy document. The 45 near-identical store
+profiles were crowding out the 8 reference documents. V4 searches the two separately:
+reference documents always, and a store's profile only when the question names that store.
+
+| Retrieval (30 questions) | V3 retriever | V4 retriever |
+|---|---|---|
+| Hit rate@5 | 0.967 | **1.000** |
+| MRR | 0.950 | **0.983** |
+| Context recall (RAGAS, ID-based) | 0.950 | **1.000** |
+| Context precision (RAGAS, ID-based) | **0.553** | 0.492 |
+
+Precision dropped because every question now gets five reference chunks. That trade is
+deliberate: a missing document can't be recovered by the model, while an extra one can be
+ignored. Full per-question results are in `evaluation/results/`. Both fixed cases are now
+regression tests.
+
+The `answers` and `agent` suites need an API key and haven't been run yet; their
+results will be added to `evaluation/results/` once they are.
+
+**RAGAS with Claude as judge.** RAGAS sets a sampling temperature on its judge model,
+which current Claude models reject, so `JudgeChatAnthropic` removes sampling parameters
+from each request.
+
+**LangSmith tracing** is switched on with environment variables only:
+
+```bash
+export LANGSMITH_TRACING=true
+export LANGSMITH_API_KEY=lsv2_...
+export LANGSMITH_PROJECT=retail-agentic-decision-assistant
+```
+
+Every LLM call, retrieval and tool call is then traced with inputs, outputs, latency and
+tokens. Runs are named (`decision-agent`, `rag-answer`) and tagged by source (`app`,
+`eval`) and version. When tracing is on, the Streamlit sidebar tells visitors their
+questions are logged to the app owner's LangSmith project.
 
 ## Run locally
 
@@ -121,7 +185,9 @@ project, not real Walmart policy.
 
 ## Limitations and next steps
 
-- Answer quality hasn't been measured yet. V4 adds a benchmark of retail questions with
-  RAGAS (retrieval relevance, faithfulness) and LangSmith tracing.
+- Retrieval is measured; answer quality and agent behaviour have benchmarks and scripts
+  but haven't been scored yet (they need an API key).
+- Store-wide RAG questions that name no store ("which store has the biggest holiday
+  lift?") get no store profiles; in agent mode the SQL tool answers these.
 - The forecast covers the dataset's test period (Nov 2012 – Jul 2013), not today's dates.
 - The anomaly check is a simple z-score against a non-holiday baseline.

@@ -29,6 +29,7 @@ from langgraph.prebuilt import ToolNode
 
 from .config import get_llm
 from .tools import TOOLS
+from .tracing import run_config
 
 MAX_TOOL_ROUNDS = 6
 
@@ -135,7 +136,7 @@ def _answer_text(message: AIMessage) -> str:
 
 
 def stream_agent(
-    question: str, history: list | None = None, api_key: str | None = None
+    question: str, history: list | None = None, api_key: str | None = None, source: str = "app"
 ) -> Iterator[AgentEvent]:
     """Run one user turn, yielding each tool call/result as it happens, then the answer.
 
@@ -149,7 +150,7 @@ def stream_agent(
     for update in graph.stream(
         {"messages": messages, "tool_rounds": 0},
         stream_mode="updates",
-        config={"recursion_limit": 4 * MAX_TOOL_ROUNDS},
+        config={"recursion_limit": 4 * MAX_TOOL_ROUNDS, **run_config("decision-agent", source)},
     ):
         for node_output in update.values():
             for msg in node_output.get("messages", []):

@@ -16,6 +16,7 @@ from retail_agent.agent_graph import stream_agent
 from retail_agent.data import ensure_sqlite_db
 from retail_agent.knowledge_base import ensure_knowledge_base_built
 from retail_agent.rag_chain import answer_question
+from retail_agent.tracing import tracing_enabled
 
 st.set_page_config(page_title="Retail Decision Assistant", page_icon="🛒", layout="centered")
 
@@ -95,6 +96,11 @@ with st.sidebar:
         label_visibility="collapsed",
     )
     st.caption("Get a key at [console.anthropic.com](https://console.anthropic.com).")
+    if tracing_enabled():
+        st.caption(
+            "🔎 Tracing is on: questions and answers are logged to the app owner's "
+            "LangSmith project for debugging and evaluation."
+        )
     mode = st.radio("Mode", [AGENT_MODE, RAG_MODE])
     if st.button("Clear conversation"):
         st.session_state.turns = {AGENT_MODE: [], RAG_MODE: []}

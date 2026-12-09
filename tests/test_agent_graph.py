@@ -87,3 +87,17 @@ def test_history_carries_into_next_turn(monkeypatch):
         "Hello.",
         "Follow-up?",
     ]
+
+
+def test_runs_are_named_and_tagged_for_tracing(monkeypatch):
+    """LangSmith shows runs under these names/tags; checked locally, nothing is sent."""
+    from langchain_core.tracers.context import collect_runs
+
+    from retail_agent.tracing import APP_VERSION
+
+    with collect_runs() as cb:
+        _run(monkeypatch, [AIMessage(content="Hi.")])
+    root = cb.traced_runs[0]
+    assert root.name == "decision-agent"
+    assert {"decision-agent", "app", APP_VERSION} <= set(root.tags)
+    assert root.extra["metadata"]["app_version"] == APP_VERSION

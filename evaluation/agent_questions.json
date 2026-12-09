@@ -1,0 +1,19 @@
+[
+  {"id": "ag-1", "question": "Does Store 20 need more inventory for Department 5 over the next month?",
+   "required_tools": ["query_sales_history", "forecast_demand", "detect_anomalies", "search_knowledge_base"]},
+  {"id": "ag-2", "question": "Which 5 stores have the highest total sales across the whole history, and what type is each?",
+   "required_tools": ["run_sql_query"]},
+  {"id": "ag-3", "question": "Forecast the next 4 weeks of sales for Store 1, Department 1.",
+   "required_tools": ["forecast_demand"]},
+  {"id": "ag-4", "question": "Have there been any unusual sales weeks recently at Store 10, Department 7?",
+   "required_tools": ["detect_anomalies"]},
+  {"id": "ag-5", "question": "What does our policy say about order lead times for holiday weeks?",
+   "required_tools": ["search_knowledge_base"]},
+  {"id": "ag-6", "question": "Is the recent sales trend for Store 20, Department 92 a real shift or noise?",
+   "required_tools": ["query_sales_history", "detect_anomalies"]},
+  {"id": "ag-7", "question": "Forecast sales for Store 99, Department 1.",
+   "required_tools": [], "answer_must_mention": ["99"],
+   "note": "Store 99 doesn't exist; the agent should say so rather than invent numbers."},
+  {"id": "ag-8", "question": "Which department has the highest total sales at Store 33?",
+   "required_any_of": ["run_sql_query", "search_knowledge_base"]}
+]
