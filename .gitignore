@@ -7,3 +7,4 @@ __pycache__/
 chroma_db/
 .kb_build.lock
 data/retail.db
+.env

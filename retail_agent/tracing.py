@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import os
 
-APP_VERSION = "v4"
+APP_VERSION = "v5"
 
 
 def tracing_enabled() -> bool:

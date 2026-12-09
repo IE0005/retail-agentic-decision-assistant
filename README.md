@@ -23,7 +23,7 @@ Each stage is a git tag, so you can check out and compare any of them.
 | `v2-langchain-rag` | V2 | The V1 RAG pipeline rebuilt with LangChain components and an LCEL chain |
 | `v3-langgraph-agent` | V3 | LangGraph agent with five tools: RAG, SQL, forecasting, anomaly detection, sales history |
 | `v4-eval-tracing` | V4 | Benchmarks + RAGAS evaluation, a retriever fix the evaluation found, LangSmith tracing |
-| *planned* | V5 | FastAPI + Pydantic API, Docker, Azure deployment |
+| `v5-api-docker-azure` | V5 | FastAPI + Pydantic REST API, Docker image, Azure Container Apps deployment |
 
 ## Architecture
 
@@ -135,6 +135,58 @@ tokens. Runs are named (`decision-agent`, `rag-answer`) and tagged by source (`a
 `eval`) and version. When tracing is on, the Streamlit sidebar tells visitors their
 questions are logged to the app owner's LangSmith project.
 
+### V5: API, Docker and Azure (`api/`, `Dockerfile`, `deploy/azure/`)
+
+The same `retail_agent` package now has two front ends: the Streamlit app and a FastAPI
+service.
+
+| Endpoint | What it does | Uses Claude |
+|---|---|---|
+| `GET /health` | Status, model, version, whether tracing is on | No |
+| `POST /rag/ask` | Knowledge-base answer plus the excerpts it used | Yes |
+| `POST /agent/ask` | Agent answer plus every tool call (name, arguments, output); optional `history` | Yes |
+| `GET /stores/{store}/departments/{dept}/history` | Recent weekly sales and summary stats | No |
+| `GET /stores/{store}/departments/{dept}/forecast` | Random Forest forecast | No |
+| `GET /stores/{store}/departments/{dept}/anomalies` | Z-score anomaly check | No |
+
+- **Pydantic validation**: requests are checked before any code runs. A store outside
+  1–45, a forecast horizon over 39 weeks, an empty question or an unknown chat role gets a
+  `422` naming the bad field. A store/department with no data gets a `404`.
+- **Bring-your-own-key**: Claude endpoints read the caller's key from the
+  `X-Anthropic-Api-Key` header, falling back to the server's `ANTHROPIC_API_KEY`;
+  with neither, `401`.
+- **Interactive docs** at `/docs` (OpenAPI).
+
+```bash
+pip install -r requirements-api.txt
+uvicorn api.main:app --reload       # http://localhost:8000/docs
+
+curl "http://localhost:8000/stores/20/departments/5/forecast?horizon_weeks=4"
+curl -X POST http://localhost:8000/agent/ask \
+  -H "X-Anthropic-Api-Key: $ANTHROPIC_API_KEY" -H "Content-Type: application/json" \
+  -d '{"question": "Does Store 20 need more inventory for Department 5 next month?"}'
+```
+
+**Docker.** One image runs either the API (default) or the Streamlit app. The knowledge
+base index, SQLite database and embedding model are built into the image, so containers
+start ready to serve. It runs as a non-root user and has a health check.
+
+```bash
+docker compose up --build    # API on :8000, Streamlit on :8501
+```
+
+**Azure Container Apps.** `deploy/azure/deploy.sh` creates a resource group, a container
+registry, builds the image in Azure (`az acr build`, so no local Docker needed), and
+deploys the API and the Streamlit app as two container apps with HTTPS ingress. They
+scale to zero when idle. Both stay bring-your-own-key unless you set
+`SERVER_ANTHROPIC_API_KEY`, which is stored as a Container Apps secret.
+
+```bash
+az login
+az extension add --name containerapp --upgrade
+ACR_NAME=<globally-unique-name> bash deploy/azure/deploy.sh
+```
+
 ## Run locally
 
 Requires Python 3.10+ (developed on 3.12).
@@ -161,13 +213,13 @@ python -m retail_agent.knowledge_base
 ### Tests
 
 ```bash
-pip install pytest
+pip install -r requirements-api.txt -r requirements-eval.txt
 pytest
 ```
 
-The tests need no API key. Tool and retriever tests run on the real data. Graph tests
-replace Claude with a scripted stand-in to check routing, the tool budget, error handling
-and multi-turn history.
+The tests need no API key. Tool and retriever tests run on the real data. Graph and API
+tests replace Claude with a scripted stand-in to check routing, the tool budget, error
+handling, multi-turn history, request validation, auth and run tracing.
 
 ## Deploy to Streamlit Community Cloud
 
@@ -175,6 +227,8 @@ and multi-turn history.
 2. Pick this repo, branch `main`, main file `app.py`.
 3. Under **Advanced settings**, choose Python 3.12.
 4. Deploy. No secrets needed: visitors bring their own API key.
+
+For Docker or Azure, see [V5](#v5-api-docker-and-azure-api-dockerfile-deployazure) above.
 
 ## Data
 
@@ -191,3 +245,6 @@ project, not real Walmart policy.
   lift?") get no store profiles; in agent mode the SQL tool answers these.
 - The forecast covers the dataset's test period (Nov 2012 – Jul 2013), not today's dates.
 - The anomaly check is a simple z-score against a non-holiday baseline.
+- The Docker image and Azure script were checked by running the same build and start
+  commands in a clean Python 3.12 environment and by dry-running the script; the image
+  itself hasn't been built with Docker or deployed to Azure yet.

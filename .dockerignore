@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.DS_Store
+.streamlit/secrets.toml
+chroma_db
+data/retail.db
+.kb_build.lock
+evaluation/results
